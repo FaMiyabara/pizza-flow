@@ -1,3 +1,5 @@
+import { PIZZAS } from "./data/pizzas";
+import PizzaCard from "./components/PizzaCard";
 import Header from "./components/Header";
 
 export default function App() {
@@ -42,22 +44,22 @@ export default function App() {
         </div>
       </section>
 
-      {/* TODAY'S PICKS (placeholder) */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <h3 className="font-display text-2xl text-neutral-900">
           Today’s Picks
         </h3>
+
         <p className="mt-2 text-neutral-600">
-          A short curated selection — we’ll turn this into a carousel next.
+          A curated selection from our wood-fired oven.
         </p>
 
-        {/* Placeholder row */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="h-44 rounded-3xl bg-neutral-100 border border-neutral-200" />
-          <div className="h-44 rounded-3xl bg-neutral-100 border border-neutral-200" />
-          <div className="h-44 rounded-3xl bg-neutral-100 border border-neutral-200" />
+          {PIZZAS.map((pizza) => (
+            <PizzaCard key={pizza.id} pizza={pizza} />
+          ))}
         </div>
       </section>
+
     </>
   );
 }
