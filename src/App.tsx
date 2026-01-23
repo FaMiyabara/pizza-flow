@@ -1,0 +1,63 @@
+import Header from "./components/Header";
+
+export default function App() {
+  return (
+    <>
+      <Header />
+
+      {/* HERO: emotional first impact */}
+      <section className="mx-auto max-w-7xl px-6 pt-10 pb-12">
+        <div className="rounded-3xl overflow-hidden border border-neutral-200">
+          {/* Background image area */}
+          <div
+            className="h-72 md:h-96 bg-neutral-200"
+            style={{
+              backgroundImage: `url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=80")`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          />
+
+          {/* Text content */}
+          <div className="p-6 md:p-10 bg-white">
+            <h2 className="font-display text-3xl md:text-5xl leading-tight text-neutral-900">
+              Wood-fired pizza, made slowly.
+            </h2>
+
+            <p className="mt-4 text-neutral-600 max-w-2xl">
+              Crafted with fire, patience, and simple ingredients — the kind of
+              meal that feels like coming home.
+            </p>
+
+            <div className="mt-6 flex gap-3">
+              <button className="px-5 py-3 rounded-full bg-neutral-900 text-white text-sm font-medium">
+                Explore the menu
+              </button>
+
+              <button className="px-5 py-3 rounded-full border border-neutral-300 text-sm font-medium">
+                How rewards work
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TODAY'S PICKS (placeholder) */}
+      <section className="mx-auto max-w-7xl px-6 pb-16">
+        <h3 className="font-display text-2xl text-neutral-900">
+          Today’s Picks
+        </h3>
+        <p className="mt-2 text-neutral-600">
+          A short curated selection — we’ll turn this into a carousel next.
+        </p>
+
+        {/* Placeholder row */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="h-44 rounded-3xl bg-neutral-100 border border-neutral-200" />
+          <div className="h-44 rounded-3xl bg-neutral-100 border border-neutral-200" />
+          <div className="h-44 rounded-3xl bg-neutral-100 border border-neutral-200" />
+        </div>
+      </section>
+    </>
+  );
+}
