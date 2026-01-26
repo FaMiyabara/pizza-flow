@@ -3,20 +3,37 @@ import { BASE_PRICES, SIZE_MULTIPLIER } from "../data/prices";
 
 type PizzaCardProps = {
   pizza: Pizza;
+  onOpenDetails: () => void;
 };
 
-export default function PizzaCard({ pizza }: PizzaCardProps) {
+export default function PizzaCard({ pizza, onOpenDetails }: PizzaCardProps) {
+
   // Default size for catalog display
-  const size = "M";
+  const size = "M" as const;
 
   // Base price depends on pizza category (NORMAL or PREMIUM)
-  const basePrice = BASE_PRICES[pizza.category];
+  const basePrice = BASE_PRICES[pizza.category] ?? BASE_PRICES.NORMAL;
+
 
   // Final price calculation
   const price = basePrice * SIZE_MULTIPLIER[size];
+
+  // Ingredients UI rule:
+  // - show up to 3 chips
+  // - if there are more, show a "+N" chip
+  const maxIngredients = 3;
+  const visibleIngredients = pizza.ingredients.slice(0, maxIngredients);
+  const remainingCount = Math.max(0, pizza.ingredients.length - maxIngredients);
+
   return (
 
-    <article className="rounded-3xl border border-neutral-200 overflow-hidden bg-white min-h-[360px]">
+    <article
+      onClick={onOpenDetails}
+      className="rounded-3xl border border-neutral-200 overflow-hidden bg-white min-h-[360px] flex flex-col cursor-pointer hover:shadow-md transition-shadow"
+    >
+
+
+
 
       {/* Image */}
       <div
@@ -30,7 +47,7 @@ export default function PizzaCard({ pizza }: PizzaCardProps) {
 
 
       {/* Content */}
-      <div className="p-5 flex flex-col">
+      <div className="p-5 flex flex-col flex-1">
         <h4 className="font-display text-lg text-neutral-900">
           {pizza.name}
         </h4>
@@ -39,14 +56,38 @@ export default function PizzaCard({ pizza }: PizzaCardProps) {
           {pizza.description}
         </p>
 
+        {/* Ingredients (chips) */}
+        <div className="mt-4 flex flex-wrap gap-2 max-h-[56px] overflow-hidden">
+          {visibleIngredients.map((ingredient) => (
+            <span
+              key={ingredient}
+              className="text-xs px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 border border-neutral-200"
+            >
+              {ingredient}
+            </span>
+          ))}
+          {remainingCount > 0 && (
+            <span className="text-xs px-3 py-1 rounded-full bg-neutral-900 text-white">
+              +{remainingCount}
+            </span>
+          )}
+        </div>
         <div className="mt-auto pt-4 flex items-center justify-between">
           <span className="text-sm font-medium text-neutral-900">
             ${price.toFixed(2)}
           </span>
 
-          <button className="text-sm font-medium text-neutral-700 hover:text-neutral-900">
+          <button
+            onClick={(e) => {
+              e.stopPropagation(); // prevent the click from bubbling up to the card
+              onOpenDetails();     // currently opens the modal (later becomes quick add)
+            }}
+            className="text-sm font-medium text-neutral-700 hover:text-neutral-900"
+          >
             Add
           </button>
+
+
         </div>
 
 

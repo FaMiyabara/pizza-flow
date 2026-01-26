@@ -1,8 +1,13 @@
-import { PIZZAS } from "./data/pizzas";
+import { useState } from "react";
+import { PIZZAS, Pizza } from "./data/pizzas";
 import PizzaCard from "./components/PizzaCard";
 import Header from "./components/Header";
+import PizzaDetailsModal from "./components/PizzaDetailsModal";
+
 
 export default function App() {
+  const [selectedPizza, setSelectedPizza] = useState<Pizza | null>(null);
+
   return (
     <>
       <Header />
@@ -55,9 +60,19 @@ export default function App() {
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           {PIZZAS.map((pizza) => (
-            <PizzaCard key={pizza.id} pizza={pizza} />
+            <PizzaCard key={pizza.id}
+              pizza={pizza}
+              onOpenDetails={() => setSelectedPizza(pizza)}
+            />
           ))}
         </div>
+
+        {selectedPizza && (
+          <PizzaDetailsModal
+            pizza={selectedPizza}
+            onClose={() => setSelectedPizza(null)}
+          />
+        )}
       </section>
 
     </>
