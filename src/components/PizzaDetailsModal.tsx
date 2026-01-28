@@ -1,6 +1,9 @@
 import { Pizza } from "../data/pizzas";
 import { BASE_PRICES, SIZE_MULTIPLIER } from "../data/prices";
 import { useState } from "react";
+import { useCart } from "../cart/CartContext";
+import type { PizzaSize } from "../cart/CartContext";
+
 
 type Props = {
   pizza: Pizza;
@@ -8,10 +11,11 @@ type Props = {
 };
 
 export default function PizzaDetailsModal({ pizza, onClose }: Props) {
-  const [size, setSize] = useState<"S" | "M" | "L">("M");
+  const [size, setSize] = useState<PizzaSize>("M");
+  const { addItem } = useCart();
 
-  const price =
-    BASE_PRICES[pizza.category] * SIZE_MULTIPLIER[size];
+  const basePrice = BASE_PRICES[pizza.category] ?? BASE_PRICES.NORMAL;
+  const price = basePrice * SIZE_MULTIPLIER[size];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -24,19 +28,13 @@ export default function PizzaDetailsModal({ pizza, onClose }: Props) {
 
       {/* Modal */}
       <div className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-lg">
-        <h3 className="font-display text-2xl text-neutral-900">
-          {pizza.name}
-        </h3>
+        <h3 className="font-display text-2xl text-neutral-900">{pizza.name}</h3>
 
-        <p className="mt-2 text-sm text-neutral-600">
-          {pizza.description}
-        </p>
+        <p className="mt-2 text-sm text-neutral-600">{pizza.description}</p>
 
         {/* Ingredients */}
         <div className="mt-4">
-          <p className="text-sm font-medium text-neutral-900">
-            Ingredients
-          </p>
+          <p className="text-sm font-medium text-neutral-900">Ingredients</p>
 
           <div className="mt-2 flex flex-wrap gap-2">
             {pizza.ingredients.map((ingredient) => (
@@ -52,9 +50,7 @@ export default function PizzaDetailsModal({ pizza, onClose }: Props) {
 
         {/* Sizes */}
         <div className="mt-6">
-          <p className="text-sm font-medium text-neutral-900">
-            Size
-          </p>
+          <p className="text-sm font-medium text-neutral-900">Size</p>
 
           <div className="mt-2 flex gap-2">
             {(["S", "M", "L"] as const).map((s) => (
@@ -78,7 +74,19 @@ export default function PizzaDetailsModal({ pizza, onClose }: Props) {
             ${price.toFixed(2)}
           </span>
 
-          <button className="rounded-full bg-neutral-900 text-white px-5 py-3 text-sm">
+          <button
+            className="rounded-full bg-neutral-900 text-white px-5 py-3 text-sm"
+            onClick={() => {
+              addItem({
+                pizzaId: pizza.id,
+                name: pizza.name,
+                size,
+                price,
+                quantity: 1,
+              });
+              onClose();
+            }}
+          >
             Add to cart
           </button>
         </div>

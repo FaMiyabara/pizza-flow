@@ -3,13 +3,13 @@ import { PIZZAS, Pizza } from "./data/pizzas";
 import PizzaCard from "./components/PizzaCard";
 import Header from "./components/Header";
 import PizzaDetailsModal from "./components/PizzaDetailsModal";
-
+import { CartProvider } from "./cart/CartContext";
 
 export default function App() {
   const [selectedPizza, setSelectedPizza] = useState<Pizza | null>(null);
 
   return (
-    <>
+    <CartProvider>
       <Header />
 
       {/* HERO: emotional first impact */}
@@ -50,9 +50,7 @@ export default function App() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 pb-16">
-        <h3 className="font-display text-2xl text-neutral-900">
-          Today’s Picks
-        </h3>
+        <h3 className="font-display text-2xl text-neutral-900">Today’s Picks</h3>
 
         <p className="mt-2 text-neutral-600">
           A curated selection from our wood-fired oven.
@@ -60,7 +58,8 @@ export default function App() {
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           {PIZZAS.map((pizza) => (
-            <PizzaCard key={pizza.id}
+            <PizzaCard
+              key={pizza.id}
               pizza={pizza}
               onOpenDetails={() => setSelectedPizza(pizza)}
             />
@@ -74,7 +73,6 @@ export default function App() {
           />
         )}
       </section>
-
-    </>
+    </CartProvider>
   );
 }

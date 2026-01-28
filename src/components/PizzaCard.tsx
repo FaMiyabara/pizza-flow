@@ -1,5 +1,9 @@
 import { Pizza } from "../data/pizzas";
 import { BASE_PRICES, SIZE_MULTIPLIER } from "../data/prices";
+import { useCart } from "../cart/CartContext";
+
+
+
 
 type PizzaCardProps = {
   pizza: Pizza;
@@ -10,6 +14,8 @@ export default function PizzaCard({ pizza, onOpenDetails }: PizzaCardProps) {
 
   // Default size for catalog display
   const size = "M" as const;
+
+
 
   // Base price depends on pizza category (NORMAL or PREMIUM)
   const basePrice = BASE_PRICES[pizza.category] ?? BASE_PRICES.NORMAL;
@@ -25,15 +31,21 @@ export default function PizzaCard({ pizza, onOpenDetails }: PizzaCardProps) {
   const visibleIngredients = pizza.ingredients.slice(0, maxIngredients);
   const remainingCount = Math.max(0, pizza.ingredients.length - maxIngredients);
 
+  const { addItem } = useCart();// get addItem function from cart context
+
   return (
 
     <article
+      role="button"
+      tabIndex={0}
       onClick={onOpenDetails}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          onOpenDetails();
+        }
+      }}
       className="rounded-3xl border border-neutral-200 overflow-hidden bg-white min-h-[360px] flex flex-col cursor-pointer hover:shadow-md transition-shadow"
     >
-
-
-
 
       {/* Image */}
       <div
@@ -57,7 +69,7 @@ export default function PizzaCard({ pizza, onOpenDetails }: PizzaCardProps) {
         </p>
 
         {/* Ingredients (chips) */}
-        <div className="mt-4 flex flex-wrap gap-2 max-h-[56px] overflow-hidden">
+        <div className="mt-4 flex flex-wrap gap-2 min-h-[56px] content-start items-start">
           {visibleIngredients.map((ingredient) => (
             <span
               key={ingredient}
@@ -79,19 +91,20 @@ export default function PizzaCard({ pizza, onOpenDetails }: PizzaCardProps) {
 
           <button
             onClick={(e) => {
-              e.stopPropagation(); // prevent the click from bubbling up to the card
-              onOpenDetails();     // currently opens the modal (later becomes quick add)
+              e.stopPropagation(); // não abrir o modal
+              addItem({
+                pizzaId: pizza.id,
+                name: pizza.name,
+                size: "M",
+                price,
+                quantity: 1,
+              });
             }}
-            className="text-sm font-medium text-neutral-700 hover:text-neutral-900"
           >
             Add
           </button>
-
-
         </div>
-
-
       </div>
-    </article>
+    </article >
   );
 }
