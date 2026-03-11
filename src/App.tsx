@@ -3,14 +3,21 @@ import { PIZZAS, Pizza } from "./data/pizzas";
 import PizzaCard from "./components/PizzaCard";
 import Header from "./components/Header";
 import PizzaDetailsModal from "./components/PizzaDetailsModal";
+import CartDrawer from "./components/CartDrawer";
 import { CartProvider } from "./cart/CartContext";
 
 export default function App() {
   const [selectedPizza, setSelectedPizza] = useState<Pizza | null>(null);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  function handleSelectPizzaFromCart(pizzaId: string) {
+    const pizza = PIZZAS.find((p) => p.id === pizzaId) || null;
+    setSelectedPizza(pizza);
+  }
 
   return (
     <CartProvider>
-      <Header />
+      <Header onOpenCart={() => setIsCartOpen(true)} />
 
       {/* HERO: emotional first impact */}
       <section className="mx-auto max-w-7xl px-6 pt-10 pb-12">
@@ -73,6 +80,11 @@ export default function App() {
           />
         )}
       </section>
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        onSelectPizza={handleSelectPizzaFromCart}
+      />
     </CartProvider>
   );
 }

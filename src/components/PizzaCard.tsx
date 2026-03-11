@@ -1,9 +1,7 @@
+import { useState } from "react";
 import { Pizza } from "../data/pizzas";
 import { BASE_PRICES, SIZE_MULTIPLIER } from "../data/prices";
 import { useCart } from "../cart/CartContext";
-
-
-
 
 type PizzaCardProps = {
   pizza: Pizza;
@@ -11,6 +9,8 @@ type PizzaCardProps = {
 };
 
 export default function PizzaCard({ pizza, onOpenDetails }: PizzaCardProps) {
+  const { addItem } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
 
   // Default size for catalog display
   const size = "M" as const;
@@ -30,8 +30,6 @@ export default function PizzaCard({ pizza, onOpenDetails }: PizzaCardProps) {
   const maxIngredients = 3;
   const visibleIngredients = pizza.ingredients.slice(0, maxIngredients);
   const remainingCount = Math.max(0, pizza.ingredients.length - maxIngredients);
-
-  const { addItem } = useCart();// get addItem function from cart context
 
   return (
 
@@ -91,17 +89,22 @@ export default function PizzaCard({ pizza, onOpenDetails }: PizzaCardProps) {
 
           <button
             onClick={(e) => {
-              e.stopPropagation(); // não abrir o modal
+              e.stopPropagation();
               addItem({
                 pizzaId: pizza.id,
                 name: pizza.name,
-                size: "M",
+                size: size,
                 price,
                 quantity: 1,
               });
+              setJustAdded(true);
+              setTimeout(() => setJustAdded(false), 600);
             }}
+            className={`text-sm font-medium transition-transform ${
+              justAdded ? "scale-95 text-neutral-500" : "text-neutral-900"
+            }`}
           >
-            Add
+            {justAdded ? "Added" : "Add"}
           </button>
         </div>
       </div>

@@ -1,10 +1,14 @@
 // Header.tsx
 // This component represents the top navigation/header of the app.
 // It will later contain logo, navigation and user actions (login, points).
+import type { FC } from "react";
 import { useCart } from "../cart/CartContext";
 
+type HeaderProps = {
+  onOpenCart: () => void;
+};
 
-export default function Header() {
+const Header: FC<HeaderProps> = ({ onOpenCart }) => {
   const { totalQuantity } = useCart();
 
   return (
@@ -22,6 +26,7 @@ export default function Header() {
             type="button"
             className="relative inline-flex items-center gap-2 rounded-full px-3 py-2 hover:bg-neutral-50 transition"
             aria-label="Open cart"
+            onClick={onOpenCart}
           >
             <span className="text-neutral-900 font-medium">Cart</span>
 
@@ -36,4 +41,6 @@ export default function Header() {
       </div>
     </header>
   );
-}
+};
+
+export default Header;
